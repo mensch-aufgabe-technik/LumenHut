@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    Lokale Builds auf Apple Silicon nur für osx-arm64: Ohne RID kopiert der Build die nativen
+    SkiaSharp/HarfBuzz-Dateien samt Windows-PDBs für ~15 Plattformen nach bin/ (~550 MB je Build).
+    CI (CI=true) und explizites -r beim Publish bleiben unberührt.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == '' And '$(CI)' != 'true' And $([MSBuild]::IsOSPlatform('OSX')) And '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64'">
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+
+</Project>
