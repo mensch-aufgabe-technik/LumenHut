@@ -117,9 +117,10 @@ Diese Punkte sind bewusst so und nicht anders gelöst. Wer sie umbaut, sollte de
 - Die schnelle Suite zusätzlich unter `LC_ALL=en_US.UTF-8` laufen lassen. Ein Test, der
   unbemerkt von der Sprache des Rechners abhing, war auf einem deutschen System grün und
   überall sonst rot. Die CI führt beides aus.
-- Die CI (`.github/workflows/ci.yml`) baut unter Linux, Windows und macOS mit `-warnaserror`,
-  prüft den dokumentierten Single-File-Publish für alle drei RIDs und führt die
-  Integrationstests nächtlich aus.
+- Die CI (`.github/workflows/ci.yml`) baut Pull Requests unter Linux mit `-warnaserror` und
+  führt die schnelle Suite aus. Ein Push allein startet nichts. Windows, macOS, der
+  dokumentierte Single-File-Publish für alle drei RIDs und die Integrationstests laufen nur
+  beim Start von Hand: `gh workflow run ci.yml --ref <branch>`.
 
 ## Lokalisierung
 
